@@ -1,20 +1,30 @@
 # Project Memory — MaldoxFilm
 
 > Estado VIGENTE del proyecto. No es bitácora histórica (eso va en `sessions/`).
-> Última actualización: 2026-11-16 noche (validación de copias con mediaInfos de RD)
+> Última actualización: 2026-12-03 (punto estable antes de rehacer la estructura de selección)
 
-## 0.0 ⚡ Puntos de referencia (2026-11-16)
+## 0.0 ⚡ Puntos de referencia (2026-12-03)
 
 | Etiqueta | Commit | Estado |
 |---|---|---|
-| **`estable-2026-11-15-noche`** | **`63598bd`** | **Último punto estable verificado en uso.** |
-| `validaciones-audio-2026-11-16` | `2bf87ee` | Desplegado, 485 tests verdes. El camino de respaldos **no está probado todavía en la TV**. |
+| **`estable-2026-12-03`** | **`75ff2c4`** | **Último punto estable, funcionando bien según el usuario.** Se marcó antes de rehacer la estructura de selección. 507 tests verdes. Pendiente de ver en la TV: subtítulos del T2E1 de *El Instituto* (`096140b`) y el reintento del id de RD (`75ff2c4`). |
+| `validaciones-audio-2026-11-16` | `2bf87ee` | Cierre del 16-11. |
+| `estable-2026-11-15-noche` | `63598bd` | Punto estable anterior. |
 
-Volver al punto estable (pierde todo lo del 16-11):
+Volver al punto estable más reciente:
 
 ```
-git reset --hard estable-2026-11-15-noche && git push origin main --force
+git reset --hard estable-2026-12-03 && git push origin main --force
 ```
+
+Qué trae `estable-2026-12-03`, además de lo del 16-11: filtro de copias de otra película
+(título y año de TMDB), validación de audio e idioma con `mediaInfos` en la copia elegida
+y en los respaldos, en TV siguiente reproductor en vez de convertir, barra de progreso por
+capítulo (en TV, línea debajo del texto), log remoto en todos los equipos, ajustes de
+teléfono (sin zoom del buscador, sin scroll en el reproductor, MKV no se intenta en iOS,
+salto con la barra nativa en conversión), copias resueltas en el servidor toman su id de
+RD, subtítulos en español latino (`ea`) y de España (`es`). Detalle en `sessions/`
+2026-11-21, 2026-11-28 y 2026-12-01.
 
 ### Qué hacía `63598bd` y lo que trae ese punto (2026-11-15)
 
