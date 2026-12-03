@@ -1,13 +1,33 @@
 # Current Sprint — MaldoxFilm
 
 > Tablero del sprint vigente. Actualizar al finalizar cada tarea.
-> Última actualización: 2026-10-12
+> Última actualización: 2026-12-03
 
-**Objetivo del sprint:** reproducción sin cortes. Ver `adr/ADR-010.md`.
+**Objetivo vigente (2026-12-03):** estructura sólida de selección de copias, audio y
+subtítulos, en cinco pasos, cada uno publicado solo si pasa el banco de casos reales.
+
+| Paso | Estado |
+|---|---|
+| 1. Banco de casos reales (`tests/casosReales.test.ts`) | hecho, `a83ae2e` |
+| 2. Validación única (`validarCopia`) y regla del latino | hecho, `d06a9a0`; falta prueba en la TV |
+| 3. Verificar antes de elegir (pistas de las 6 mejores) y 4K en la TV | pendiente |
+| 4. Una línea de resumen por reproducción en el log | pendiente |
+| 5. Subtítulos con la misma estructura | pendiente |
+
+Prueba en la TV antes de marcar un punto estable: *Oddity* (latino), *Dreamcatcher*,
+*Frontier(s)*, *Cat's Eye*, *1922*, *El Instituto* T1E4 (inglés) y T2E1 (subtítulos).
+
+Pendiente fuera del plan: token de Real-Debrid expuesto en `/.netlify/functions/rd-token`
+(ver `sessions/2026-11-28.md`), HEVC directo en iPhone (probar *Frontier(s)*).
+
+**Último punto estable: `estable-2026-12-03` → `75ff2c4`** (funcionando según el
+usuario). Volver: `git reset --hard estable-2026-12-03 && git push origin main --force`.
+
+Lo que sigue es el historial del sprint anterior (reproducción sin cortes, ADR-010).
 
 ---
 
-## 🟢 ÚLTIMO PUNTO ESTABLE CONOCIDO
+## 🟢 PUNTO ESTABLE DE OCTUBRE (histórico)
 
 > Si el usuario pregunta "¿cuál era la versión que funcionaba?", la respuesta es esta.
 > No es una rama: es una ETIQUETA sobre `main`. La rama siempre es `main`.

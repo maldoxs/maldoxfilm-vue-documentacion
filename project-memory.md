@@ -26,6 +26,24 @@ salto con la barra nativa en conversión), copias resueltas en el servidor toman
 RD, subtítulos en español latino (`ea`) y de España (`es`). Detalle en `sessions/`
 2026-11-21, 2026-11-28 y 2026-12-01.
 
+### Estado vigente (2026-12-03): estructura nueva de selección
+
+Plan en cinco pasos, cada uno publicado solo si pasa el banco de casos reales. Tabla de
+avance en `current-sprint.md`; reglas y flujo completo en
+`architecture/flujo-reproduccion.md` (actualizado el 2026-12-03).
+
+- Paso 1 hecho (`a83ae2e`): banco de casos en `tests/casosReales.test.ts` y
+  `tests/fixtures/casos/` (7 casos; script de captura sin el token de RD).
+- Paso 2 hecho (`d06a9a0`, publicado, falta prueba en la TV): `validarCopia` es la única
+  validación de una copia con sus pistas reales; regla del latino en todos los caminos
+  (una pista "Spanish" solo se usa si el nombre de la copia dice latino o si la película
+  es española). 561 tests verdes.
+- Paso 3 pendiente: verificar antes de elegir y 4K en la TV (decisión del usuario:
+  preferir 4K si se ve directo; 1 Gbps en la casa; probar Dolby Vision antes).
+- Pendiente fuera del plan: token de RD expuesto en `/.netlify/functions/rd-token`
+  (el usuario lo dejó para después); HEVC directo en iPhone.
+- Real-Debrid premium vence el 2026-12-30 a las 18:06 (hora de Chile).
+
 ### Qué hacía `63598bd` y lo que trae ese punto (2026-11-15)
 
 - **Selección de copia:** un `.avi` no entra a la clase A (Cat's Eye); la copia en el

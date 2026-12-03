@@ -13,9 +13,20 @@ convertir esos torrents (ya cacheados) en URLs HTTP reproducibles en HD. Si RD n
 puede entregar el contenido, cae a reproductores **iframe** de terceros
 (UnlimPlay, vidlink) como respaldo.
 
-Usuario objetivo: hispanohablante (Chile). **Jerarquía de audio (regla central):**
-**Latino > Inglés + subtítulos español.** El castellano (España) NO es opción —
-se trata igual que inglés. Si hay latino → audio latino; si no → inglés + subs ES.
+Usuario objetivo: hispanohablante (Chile). **Jerarquía de audio (regla central,
+vigente al 2026-12-03):**
+
+1. **Latino.** La pista dice latino, o dice "Spanish" y el nombre de la copia dice
+   latino ("Latino", "Dual-Lat", cinecalidad, bandera latinoamericana).
+2. **Película española:** su pista en español, que es el audio original.
+3. **Idioma original** de la película, con subtítulos en español.
+4. **Inglés**, con subtítulos en español.
+
+El castellano de España no se elige nunca (salvo película española). Una pista
+"Spanish" sin aclarar no se usa si el nombre no dice latino: Real-Debrid no
+distingue latino de castellano y lo sin aclarar suele ser castellano (decisión del
+usuario, 2026-12-03). El flujo completo y vigente está en
+`architecture/flujo-reproduccion.md`; algunas secciones de este archivo son de junio.
 
 ---
 
@@ -139,6 +150,12 @@ de TMDB; muestra ~20 por página y carga más al bajar.
 - **`runtimeMin`** (duración TMDB): para mostrar "1h 38min" en tarjetas/ContinueWatching.
 - "Continuar viendo" muestra ítems con `pct > 3 && pct < 97`, ordenados por `ts` desc, máx 20.
 - Botón "Reproducir" del detalle: "Continuar T1·E2" (series) / "Continuar · 30 de 120 min" (pelis).
+- **Progreso por capítulo (2026-11-28):** registro aparte `sx_prog_ep_v1`
+  (`tv:<id>:<temporada>:<capítulo>` con minuto, porcentaje y visto). Visto desde el 90%,
+  o al pasar al siguiente desde el último 20%. Cada capítulo retoma en su minuto (antes
+  se tomaba el de la serie, que era el del último capítulo visto); uno visto empieza de
+  cero. La lista de capítulos muestra una barra; en la TV, línea a lo ancho debajo del
+  texto. El registro de la serie no cambia: lo usan "Continuar viendo" y el botón.
 
 ---
 
